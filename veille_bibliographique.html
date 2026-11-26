@@ -4,38 +4,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ressources documentaire | Ressources</title>
+  <title>Ressources documentaires | Veille bibliographique</title>
+
+  <!-- Polices -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="style.css">
-  <!-- Bibliothèque PapaParse pour lire le fichier CSV sans erreur de virgules/guillemets -->
+  <link rel="stylesheet" href="veille-biblio.css">
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 
 <body>
   <header>
     <div class="logo">
-      <img src="images/logo-rsm.png" alt="Logo RSM">
-    </div>
+      <a href="index.html" aria-label="Retour à l'accueil">
+        <img src="images/logo-rsm.png" alt="Logo RSM">
 
     <nav>
-      <a href="#about">Le réseau</a>
-      <a href="#programme">Programme</a>
-      <a href="#actualites">Actualités</a>
-      <a href="#chantiers">Chantiers suivis</a>
-      <a href="veille_bibliographique.html" class="ressources-btn" target="_blank">Ressources</a>
+      <a href="#sommaire" >Sommaire des thématiques</a>
+      <a href="veille_bibliographique.html" >Ressources</a>
+
     </nav>
   </header>
 
-  <!-- ACCUEIL -->
   <div class="hero_biblio">
     <div class="hero-content">
       <div class="eyebrow">Ressources du réseau</div>
-      <h1>Veille bibliographique</h1>
+      <h1>Base d'article du réseau</h1>
       <p>
-        Partage de la veille bibliographique réalisés par les chargés de R&D du réseau.
+        Partage des références des références d'articles, anciennes ou nouvelle, 
+        jugée d'intérêt au regard des thématiques travaillé par le réseau.
       </p>
     </div>
-    <div class="hero-copyright">Photo temporaire / A CHANGER</div>
+    <div class="hero-copyright">Photo temporaire / À CHANGER</div>
   </div>
+
+  <!-- SOMMAIRE DES THÉMATIQUES -->
+  <nav class="summary-nav" aria-label="Sommaire des thématiques" id="sommaire" >
+    <span class="summary-label">Accès direct :</span>
+    <a href="#guidage" class="summary-link">01 · Guidage des engins</a>
+    <a href="#impact_sol" class="summary-link">02 · Impact aux sols</a>
+    <a href="#attenuation" class="summary-link">03 · Atténuation des impacts</a>
+  </nav>
 
   <!-- THÉMATIQUE 01 : GUIDAGE DES ENGINS -->
   <section class="documentation" id="guidage">
@@ -51,16 +63,16 @@
       le respect des cloisonnements et des voies de circulation.
     </p>
 
-    <div class="filters">
-      <span class="filter-tag">GPS</span>
-      <span class="filter-tag">Géolocalisation</span>
-      <span class="filter-tag">Cloisonnements</span>
-      <span class="filter-tag">Télémétrie</span>
-    </div>
+    <div class="filters"></div>
 
     <!-- Conteneur rempli automatiquement par le script -->
-    <div class="document-grid"></div>
+    <div class="document-grid-wrapper">
+      <div class="document-grid"></div>
+    </div>
   </section>
+
+  <!-- SÉPARATEUR ENTRE THÉMATIQUES -->
+  <div class="theme-divider" aria-hidden="true"></div>
 
   <!-- THÉMATIQUE 02 : IMPACT AUX SOLS -->
   <section class="documentation" id="impact_sol">
@@ -73,61 +85,37 @@
       Cette thématique regroupe les travaux relatifs à la compréhension des impacts aux sols générés par la circulation des engins en forêt.
     </p>
 
-    <div class="filters">
-      <span class="filter-tag">Tassement</span>
-      <span class="filter-tag">Orniérage</span>
-    </div>
+    <div class="filters"></div>
 
     <!-- Conteneur rempli automatiquement par le script -->
-    <div class="document-grid"></div>
+    <div class="document-grid-wrapper">
+      <div class="document-grid"></div>
+    </div>
   </section>
 
-  <p>PAGE EN CONSTRUCTION</p>
+    <!-- SÉPARATEUR ENTRE THÉMATIQUES -->
+  <div class="theme-divider" aria-hidden="true"></div>
 
-  <!-- SCRIPT DE CHARGEMENT DU CSV -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      Papa.parse("articles.csv", {
-        download: true,
-        header: true,
-        delimiter: ";",
-        skipEmptyLines: true,
-        complete: function(results) {
-          results.data.forEach(article => {
-            // Cible la section correspondant à la colonne "thematique"
-            const section = document.getElementById(article.thematique?.trim());
-            if (!section) return;
+    <!-- THÉMATIQUE 03 : Atténuation des impacts aux sols -->
+  <section class="documentation" id="attenuation">
+    <div class="theme-heading">
+      <div class="section-label">Thématique 03</div>
+      <h2>Atténuation des impacts aux sols</h2>
+    </div>
 
-            const grid = section.querySelector(".document-grid");
-            if (!grid) return;
+    <p class="theme-description">
+      Articles et publications relatifs à la recherche de solutions visant à améliorer l'impact aux sols des engins.
+    </p>
 
-            // Création de la carte HTML
-            const card = document.createElement("article");
-            card.className = "document-card";
-            
-            // Stockage des tags pour un éventuel filtrage futur
-            if (article.tags) {
-              card.dataset.tags = article.tags.toLowerCase();
-            }
+    <div class="filters"></div>
 
-            card.innerHTML = `
-              <span class="doc-type">${article.type || "Document"}</span>
-              <h3>${article.titre || "Sans titre"}</h3>
-              <div class="doc-meta">${article.meta || ""}</div>
-              <p>${article.resume || ""}</p>
-              <a href="${article.lien || "#"}" class="doc-link" target="_blank" rel="noopener noreferrer">
-                ${article.texte_lien || "Consulter le document →"}
-              </a>
-            `;
+    <!-- Conteneur rempli automatiquement par le script -->
+    <div class="document-grid-wrapper">
+      <div class="document-grid"></div>
+    </div>
+  </section>
 
-            grid.appendChild(card);
-          });
-        },
-        error: function(err) {
-          console.error("Erreur lors du chargement du fichier CSV :", err);
-        }
-      });
-    });
-  </script>
+  <script src="script-refs.js"></script>
 </body>
+
 </html>

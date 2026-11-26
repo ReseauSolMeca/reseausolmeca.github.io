@@ -1,0 +1,305 @@
+/* Styles dédiés à la page veille_bibliographique.html */
+
+/* HERO BIBLIO */
+.hero_biblio {
+  position: relative;
+  min-height: 510px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(20, 48, 35, 0.8), rgba(20, 48, 34, 0.10)),
+    url('images/bibliotheque.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero_biblio h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.15;
+  margin: 5px 0;
+}
+
+.hero_biblio p {
+  font-size: 17px;
+  max-width: 800px;
+  color: #edf1ed;
+  margin-bottom: 30px;
+}
+
+/* SOMMAIRE DES THÉMATIQUES */
+.summary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 8%;
+  background: #F8F7F1;
+  border-bottom: 1px solid #e2e0d5;
+  scroll-margin-top: 105px; /* Dégage le sommaire sous le header fixe */
+}
+
+.summary-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #69756d;
+  margin-right: 4px;
+}
+
+.summary-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #344B35;
+  background: white;
+  border: 1px solid #d8d6cb;
+  border-radius: 4px;
+  padding: 8px 14px;
+  transition: all 0.2s ease;
+}
+
+.summary-link:hover {
+  background: #344B35;
+  color: white;
+  border-color: #344B35;
+}
+
+/* SECTIONS THÉMATIQUES */
+.documentation {
+  padding: 40px 8%;
+  background: #F0EFE8;
+  scroll-margin-top: 100px;
+}
+
+.theme-heading {
+  border-left: 4px solid #A8794D;
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.theme-heading h2 {
+  font-family: 'Lora', serif;
+  color: #344B35;
+  font-size: clamp(26px, 4vw, 34px);
+  margin: 5px 0;
+}
+
+.theme-description {
+  color: #69756d;
+  max-width: 1400px;
+  margin-bottom: 30px;
+}
+
+/* SÉPARATEUR ENTRE THÉMATIQUES */
+.theme-divider {
+  position: relative;
+  background: #F0EFE8;
+  padding: 1px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-divider::before {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(52, 75, 53, 0.25), transparent);
+}
+
+.theme-divider::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #A8794D;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* FILTRES PAR MOTS-CLÉS ET COMPTEUR */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.filter-tag {
+  font-family: inherit;
+  font-size: 12px;
+  color: #344B35;
+  background: white;
+  border: 1px solid #dfe4dd;
+  border-radius: 20px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-tag:hover {
+  border-color: #78866A;
+}
+
+.filter-tag.active {
+  background: #344B35;
+  color: white;
+  border-color: #344B35;
+}
+
+.filter-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: #69756d;
+}
+
+/* GRILLE DOCUMENTAIRE SCROLLABLE */
+.document-grid-wrapper {
+  position: relative;
+}
+
+.document-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 18px;
+  padding-right: 14px;
+  background: #E9E8DF;
+  border: 1px solid #dcdad0;
+  border-radius: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #78866A #d8d6cb;
+}
+
+.document-grid::-webkit-scrollbar {
+  width: 10px;
+}
+
+.document-grid::-webkit-scrollbar-track {
+  background: #d8d6cb;
+  border-radius: 4px;
+}
+
+.document-grid::-webkit-scrollbar-thumb {
+  background: #78866A;
+  border-radius: 4px;
+}
+
+.document-grid::-webkit-scrollbar-thumb:hover {
+  background: #344B35;
+}
+
+.document-grid-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 14px;
+  bottom: 1px;
+  height: 55px;
+  border-bottom-left-radius: 6px;
+  background: linear-gradient(to bottom, rgba(233, 232, 223, 0), rgba(233, 232, 223, 0.95));
+  pointer-events: none;
+}
+
+/* FICHES DOCUMENTAIRES */
+.document-card {
+  background: white;
+  border: 1px solid #e5e9e3;
+  border-radius: 5px;
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.document-card:hover {
+  box-shadow: 0 10px 25px #00000010;
+  transform: translateY(-3px);
+}
+
+.doc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.doc-tag {
+  display: inline-block;
+  background: #E9E8DF;
+  color: #344B35;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.document-card h3 {
+  font-family: 'Lora', serif;
+  font-size: 19px;
+  color: #344B35;
+  margin-bottom: 8px;
+}
+
+.doc-meta {
+  color: #A8794D;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.document-card p {
+  font-size: 14px;
+  color: #69756d;
+}
+
+.doc-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #344B35;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 2px solid #A8794D;
+  padding-bottom: 4px;
+}
+
+.doc-link:hover {
+  color: #A8794D;
+}
+
+/* RESPONSIVE VEILLE BIBLIO */
+@media (max-width: 1024px) {
+  .documentation {
+    padding: 70px 6%;
+  }
+}
+
+@media (max-width: 850px) {
+  .summary-nav {
+    padding: 16px 5%;
+  }
+
+  .documentation {
+    padding: 50px 5%;
+  }
+
+  .hero_biblio {
+    padding: 75px 5%;
+    min-height: 400px;
+  }
+
+  .document-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-count {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 4px;
+  }
+}

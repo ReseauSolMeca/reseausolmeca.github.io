@@ -1,0 +1,12 @@
+site-rsm/
+├── index.html
+	└── style.css
+	└── script.js
+	└── chantiers.csv
+├── ressources_documentaires.html          
+	└── style.css
+├── veille_bibliogrpahique.html          
+	└── style.css
+	└── articles.csv               
+	└── script-refs.js               
+└── img/
